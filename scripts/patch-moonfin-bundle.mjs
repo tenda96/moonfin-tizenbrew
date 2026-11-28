@@ -371,9 +371,13 @@ const indexWithoutDiagnostics = indexSource.replace(
   /\s*<script src="\.\/tizenbrew-diagnostics\.js(?:\?[^"]*)?"><\/script>/g,
   ""
 );
+// OTA bundles bypass our compatibility patches; boot the patched local bundle.
 const indexPatched = ["tizen-adapter.js"].reduce(
   (html, helper) => injectHelperScript(html, helper),
   indexWithoutDiagnostics
+).replace(
+  /<script\b[^>]*\bsrc=["'](?:\.\/)?ota-loader\.js["'][^>]*><\/script>/g,
+  '<link href="main.css" rel="stylesheet"/><script src="main.js"></script>'
 );
 
 if (indexSource === indexPatched) {

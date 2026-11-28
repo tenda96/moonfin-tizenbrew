@@ -130,6 +130,7 @@ const mainPosition = indexHtml.indexOf("main.js");
 assert(adapterPosition >= 0, "app/index.html must load tizen-adapter.js");
 assert(diagnosticsPosition === -1, "app/index.html must not load the diagnostics overlay in normal builds");
 assert(mainPosition >= 0, "app/index.html must load main.js");
+assert(!/\bsrc=["'](?:\.\/)?ota-loader\.js["']/.test(indexHtml), "app/index.html must not load unpatched OTA bundles");
 assert(adapterPosition < mainPosition, "tizen-adapter.js must load before main.js");
 
 for (const ref of findLocalAssetRefs(indexHtml)) {
